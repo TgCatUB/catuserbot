@@ -45,6 +45,7 @@ python-barcode
 python-dotenv
 pytz
 qrcode
+rembg[cpu]
 requests
 selenium
 setuptools
