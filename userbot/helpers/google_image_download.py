@@ -44,28 +44,34 @@ def google_crawl_images(query, num_images=3):
     }
 
     image_urls = []
-    # 1. Primary: Bing Image Search async endpoint
+    # 1. Primary: Yandex Image Search (deduplicated)
     try:
-        q_enc = urllib.parse.quote_plus(query)
-        url = f"https://www.bing.com/images/async?q={q_enc}&first=0"
+        url = "https://yandex.com/images/search"
         with httpx.Client(headers=headers, timeout=12, follow_redirects=True) as client:
-            resp = client.get(url)
+            resp = client.get(url, params={"text": query})
             if resp.status_code == 200:
-                raw_text = html.unescape(resp.text)
-                image_urls.extend(re.findall(r'\"murl\":\"(https?://[^\"]+)\"', raw_text))
+                y_urls = re.findall(r"img_url=(https?%3A%2F%2F[^&]+)", resp.text)
+                for u in y_urls:
+                    decoded = urllib.parse.unquote(u)
+                    if decoded not in image_urls:
+                        image_urls.append(decoded)
     except Exception:
         pass
 
-    # 2. Secondary fallback: Yandex Image Search
+    # 2. Secondary fallback: Bing Image Search async endpoint (ignore 1-URL honeypot responses)
     if len(image_urls) < num_images:
         try:
-            url = "https://yandex.com/images/search"
+            q_enc = urllib.parse.quote_plus(query)
+            url = f"https://www.bing.com/images/async?q={q_enc}&first=0"
             with httpx.Client(headers=headers, timeout=12, follow_redirects=True) as client:
-                resp = client.get(url, params={"text": query})
+                resp = client.get(url)
                 if resp.status_code == 200:
-                    y_urls = re.findall(r"img_url=(https?%3A%2F%2F[^&]+)", resp.text)
-                    for u in y_urls:
-                        image_urls.append(urllib.parse.unquote(u))
+                    raw_text = html.unescape(resp.text)
+                    b_urls = re.findall(r'\"murl\":\"(https?://[^\"]+)\"', raw_text)
+                    if len(b_urls) >= 3:
+                        for u in b_urls:
+                            if u not in image_urls:
+                                image_urls.append(u)
         except Exception:
             pass
 
