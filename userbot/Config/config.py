@@ -102,8 +102,10 @@ class Config(object):
     OCR_SPACE_API_KEY = os.environ.get("OCR_SPACE_API_KEY", None)
     # Genius lyrics get this value from https://genius.com/developers both has
     GENIUS_API_TOKEN = os.environ.get("GENIUS_API_TOKEN", None)
-    # Get your own API key from https://www.remove.bg/
+    # Kept for backward compatibility (remove.bg API is deprecated; local rembg is used)
     REM_BG_API_KEY = os.environ.get("REM_BG_API_KEY", None)
+    # Optional local rembg model override: "u2netp" (5 MB default) or "u2net_human_seg" (176 MB HD)
+    REMBG_MODEL = os.environ.get("REMBG_MODEL", None)
     # Get this value from https://free.currencyconverterapi.com/
     CURRENCY_API = os.environ.get("CURRENCY_API", None)
     # Google Drive plugin https://graph.org/G-Drive-guide-for-catuserbot-01-01
