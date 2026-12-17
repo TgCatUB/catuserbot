@@ -52,9 +52,12 @@ async def psu(event):
     cpuu += f"`Total cores      : {str(psutil.cpu_count(logical=True))}" + "`\n"
     # CPU frequencies
     cpufreq = psutil.cpu_freq()
-    cpuu += f"`Max Frequency    : {cpufreq.max:.2f}Mhz`\n"
-    cpuu += f"`Min Frequency    : {cpufreq.min:.2f}Mhz`\n"
-    cpuu += f"`Current Frequency: {cpufreq.current:.2f}Mhz`\n\n"
+    if cpufreq:
+        cpuu += f"`Max Frequency    : {cpufreq.max:.2f}Mhz`\n"
+        cpuu += f"`Min Frequency    : {cpufreq.min:.2f}Mhz`\n"
+        cpuu += f"`Current Frequency: {cpufreq.current:.2f}Mhz`\n\n"
+    else:
+        cpuu += "`Frequency        : N/A`\n\n"
     # CPU usage
     cpuu += "**CPU Usage Per Core**\n"
     for i, percentage in enumerate(psutil.cpu_percent(percpu=True)):
