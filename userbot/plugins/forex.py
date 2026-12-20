@@ -33,6 +33,9 @@ TICKER_ALIASES = {
     "SOL": ("Solana", "SOL-USD"),
     "SOLUSD": ("Solana (USD)", "SOL-USD"),
     "DOGE": ("Dogecoin", "DOGE-USD"),
+    "XNO": ("Nano", "XNO-USD"),
+    "XNOUSD": ("Nano (USD)", "XNO-USD"),
+    "NANO": ("Nano", "XNO-USD"),
 }
 
 DEFAULT_PAIRS = [
